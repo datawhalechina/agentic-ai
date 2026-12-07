@@ -9,8 +9,212 @@
       content="Agentic AI 中文学习站 —— 基于吴恩达 DeepLearning.AI《Agentic AI》系列课程，涵盖 Agentic 工作流、反思设计模式、工具使用、评估驱动开发与高度自治智能体模式，中英对照 · 结构化梳理 · 配套图解。"
     />
     <title>Agentic AI 学习站 · 吴恩达 Agentic AI 中文教程</title>
+    <script>
+      // 提前应用已保存的主题，避免首屏先深后浅的闪色
+      try {
+        var savedTheme = localStorage.getItem('agenticai-theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        }
+      } catch (e) {}
+    </script>
+    <style>
+      /* ============ 首屏启动动画（自包含内联样式，先于主样式表渲染） ============ */
+      :root {
+        --boot-bg: #f6f7fb;
+        --boot-text: #1a2233;
+        --boot-sub: #8b93a7;
+        --boot-track: #e4e8f1;
+        --boot-grad: linear-gradient(90deg, #0891b2, #7c3aed, #0891b2);
+        --boot-arc-1: #0891b2;
+        --boot-arc-2: #7c3aed;
+      }
+      html[data-theme='dark'] {
+        --boot-bg: #0a0e17;
+        --boot-text: #e6eaf2;
+        --boot-sub: #66738a;
+        --boot-track: #1d283c;
+        --boot-grad: linear-gradient(90deg, #22d3ee, #a78bfa, #22d3ee);
+        --boot-arc-1: #22d3ee;
+        --boot-arc-2: #a78bfa;
+      }
+      #boot {
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        background: var(--boot-bg);
+        color: var(--boot-text);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+          'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      }
+      #boot::before {
+        /* 氛围光，呼应首页 hero-glow */
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(560px 300px at 85% -8%, rgba(34, 211, 238, 0.14), transparent 62%),
+          radial-gradient(640px 320px at 8% -5%, rgba(139, 92, 246, 0.16), transparent 62%);
+      }
+      .boot-core {
+        position: relative;
+        width: 96px;
+        height: 96px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .boot-orbit {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 2px solid transparent;
+        border-top-color: var(--boot-arc-1);
+        border-right-color: var(--boot-arc-2);
+        animation: bootSpin 1.15s linear infinite;
+        filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.45));
+      }
+      .boot-star {
+        position: relative;
+        width: 46px;
+        height: 46px;
+        animation: bootPulse 1.8s ease-in-out infinite;
+        filter: drop-shadow(0 4px 18px rgba(34, 211, 238, 0.45));
+      }
+      .boot-name {
+        position: relative;
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+        background: var(--boot-grad);
+        background-size: 200% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: bootShimmer 2.4s linear infinite;
+      }
+      .boot-sub {
+        position: relative;
+        font-size: 12.5px;
+        letter-spacing: 2px;
+        color: var(--boot-sub);
+      }
+      .boot-sub i {
+        font-style: normal;
+        display: inline-block;
+        animation: bootDot 1.3s ease-in-out infinite;
+      }
+      .boot-sub i:nth-child(2) {
+        animation-delay: 0.18s;
+      }
+      .boot-sub i:nth-child(3) {
+        animation-delay: 0.36s;
+      }
+      .boot-track {
+        position: relative;
+        width: min(240px, 62vw);
+        height: 3px;
+        border-radius: 99px;
+        background: var(--boot-track);
+        overflow: hidden;
+      }
+      .boot-fill {
+        width: 40%;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--boot-grad);
+        background-size: 200% 100%;
+        animation: bootSlide 1.1s ease-in-out infinite, bootShimmer 2.4s linear infinite;
+      }
+      /* 淡出、缩放并移除 */
+      #boot.boot--hide {
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.45s ease, visibility 0s linear 0.45s;
+      }
+      #boot.boot--hide .boot-core {
+        transform: scale(1.18);
+        transition: transform 0.45s ease;
+      }
+      @keyframes bootSpin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes bootPulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.12);
+        }
+      }
+      @keyframes bootShimmer {
+        to {
+          background-position: -200% 0;
+        }
+      }
+      @keyframes bootDot {
+        0%,
+        100% {
+          opacity: 0.25;
+          transform: translateY(0);
+        }
+        50% {
+          opacity: 1;
+          transform: translateY(-2px);
+        }
+      }
+      @keyframes bootSlide {
+        0% {
+          transform: translateX(-110%);
+        }
+        55% {
+          transform: translateX(10%);
+        }
+        100% {
+          transform: translateX(260%);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #boot .boot-orbit,
+        #boot .boot-star,
+        #boot .boot-fill,
+        #boot .boot-sub i {
+          animation: none !important;
+        }
+      }
+    </style>
   </head>
   <body>
+    <div id="boot" aria-hidden="true">
+      <div class="boot-core">
+        <span class="boot-orbit"></span>
+        <svg class="boot-star" viewBox="0 0 64 64">
+          <defs>
+            <linearGradient id="boot-g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#22d3ee" />
+              <stop offset="1" stop-color="#8b5cf6" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M32 9 L37.5 24.5 L54 26 L41.5 36.5 L45.5 53 L32 43.5 L18.5 53 L22.5 36.5 L10 26 L26.5 24.5 Z"
+            fill="url(#boot-g)"
+          />
+        </svg>
+      </div>
+      <div class="boot-name">Agentic <b>AI</b> 学习站</div>
+      <div class="boot-sub">正在加载课程文档<i>.</i><i>.</i><i>.</i></div>
+      <div class="boot-track"><div class="boot-fill"></div></div>
+    </div>
+    <noscript><style>#boot{display:none !important}</style></noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

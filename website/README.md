@@ -12,6 +12,7 @@
 - 全文搜索：`Ctrl + K` / `⌘ + K` 唤起、方向键选择、命中片段高亮（`lib/search.js`）
 - 明暗双主题：`localStorage` 记忆偏好
 - 代码块语法高亮（未标注语言的代码块自动识别）+ 一键复制
+- 首屏启动动画：纯 CSS 内联渲染的品牌启动过渡，主题预加载避免首屏闪色
 - 目录锚点 id 与 `rehype-slug` 完全一致（`lib/text.js` 使用 `github-slugger`）
 - 纯静态产物：Hash 路由，可直接部署到 GitHub Pages / Netlify / 任意静态托管
 
